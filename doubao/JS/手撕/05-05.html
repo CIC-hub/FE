@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="05-05.js" defer></script>
+
+    <style>
+        .container{
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .todo-form{
+            display: flex;
+            gap:10px;
+            margin-bottom: 20px;
+        }
+        .todo-input{
+            flex:1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .todo-btn{
+            padding: 8px 20px;
+            background: #ff6700;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .todo-btn:hover {
+            background: #ff8a3c;
+        }
+        /* .todo-list{
+            list-style: none;
+            padding: 0;
+        } */
+        .todo-item{
+            display: flex;
+            justify-content: space-between;
+            border: #ccc solid 1px;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .todo-item.completed{
+            text-decoration: line-through;
+            color: gray;
+        }
+        .del-btn{
+            padding: 4px 8px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }   
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form id="todo-form" class="todo-form">
+            <input type="text" class="todo-input" placeholder="请输入待办事项" required>
+            <button type="submit" class="todo-btn">添加</button>
+        </form>
+        <div class="todo-list">
+            <li class="todo-item">
+                <span class="todo-text">待办1</span>
+                <button class="del-btn">删除</button>
+            </li>
+            <li class="todo-item">
+                <span class="todo-text">待办2</span>
+                <button class="del-btn">删除</button>
+            </li>
+        </div>
+    </div>
+</body>
+</html>

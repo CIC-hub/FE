@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>盒模型基础对比</title>
+  <style>
+    /* 通用样式 */
+    .box {
+      width: 200px;
+      height: 100px;
+      margin: 20px;
+      padding: 20px;
+      border: 10px solid #f00;
+      background: #f5f5f5;
+      float: left; /* 让两个盒子并排 */
+    }
+    /* 默认盒模型：content-box */
+    .content-box {
+      box-sizing: content-box;
+    }
+    /* 边框盒模型：border-box */
+    .border-box {
+      box-sizing: border-box;
+    }
+    /* 辅助说明 */
+    .desc {
+      clear: both;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="box content-box">content-box（默认）</div>
+  <div class="box border-box">border-box</div>
+  
+  <div class="desc">
+    说明：两个盒子都设置 width:200px、padding:20px、border:10px<br>
+    → content-box 总宽度 = 200 + 20*2 + 10*2 = 260px<br>
+    → border-box 总宽度 = 200px（content = 200 - 20*2 - 10*2 = 140px）
+  </div>
+</body>
+</html>

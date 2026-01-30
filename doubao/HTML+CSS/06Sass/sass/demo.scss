@@ -1,0 +1,56 @@
+// 定义变量
+$primary-color: #008c8c;
+$text-color: #666;
+$size-sm: 8px;
+$size-md: 16px;
+
+// 混合器
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == mobile {
+    @media (max-width: 768px) { @content; }
+  }
+}
+
+// 嵌套使用
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $size-md;
+  
+  // 响应式嵌套
+  @include respond-to(mobile) {
+    grid-template-columns: 1fr;
+    gap: $size-sm;
+  }
+  
+  // 卡片样式
+  .card {
+    @include flex-center;
+    flex-direction: column;
+    height: 200px;
+    background: #fff;
+    border: 1px solid lighten($primary-color, 30%); // 内置函数：减淡颜色
+    border-radius: $size-sm;
+    
+    &:hover {
+      box-shadow: 0 2px 8px rgba($primary-color, 0.2);
+    }
+    
+    .card-title {
+      color: $primary-color;
+      font-size: 18px;
+      margin-bottom: $size-sm;
+    }
+    
+    .card-desc {
+      color: $text-color;
+      font-size: 14px;
+    }
+  }
+}

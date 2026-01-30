@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项列表</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .todo-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .todo-input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .todo-btn {
+      padding: 8px 20px;
+      background: #ff6700;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .todo-btn:hover {
+      background: #ff8a3c;
+    }
+    .todo-list {
+      list-style: none;
+      padding: 0;
+    }
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #eee;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: #999;
+    }
+    .del-btn {
+      padding: 4px 8px;
+      background: #f44336;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form class="todo-form" id="todo-form">
+      <input type="text" class="todo-input" placeholder="请输入待办事项" required>
+      <button type="submit" class="todo-btn">添加</button>
+    </form>
+    <ul class="todo-list" id="todo-list"></ul>
+  </div>
+
+  <script>
+    // 1. 获取DOM元素
+    const todoForm = document.getElementById('todo-form');
+    const todoList = document.getElementById('todo-list');
+    let todoId = 1; // 待办ID自增
+
+    // 2. 表单提交：新增待办
+    todoForm.addEventListener('submit', (e) => {
+      e.preventDefault(); // 阻止默认提交
+      const input = e.target.querySelector('.todo-input');
+      const todoText = input.value.trim();
+      
+      if (!todoText) return; // 空内容不添加
+
+      // 创建待办项DOM
+      const li = document.createElement('li');
+      li.className = 'todo-item';
+      li.dataset.id = todoId++; // 设置自定义ID
+      li.innerHTML = `
+        <span class="todo-text">${todoText}</span>
+        <button class="del-btn">删除</button>
+      `;
+
+      // 添加到列表
+      todoList.appendChild(li);
+      // 清空输入框
+      input.value = '';
+    });
+
+    // 3. 事件委托：处理待办项点击（完成/删除）
+    todoList.addEventListener('click', (e) => {
+      const target = e.target;
+      const todoItem = target.closest('.todo-item');
+      if (!todoItem) return; // 未点击到待办项，直接返回
+
+      // 3.1 点击删除按钮：删除待办
+      if (target.classList.contains('del-btn')) {
+        todoItem.remove();
+        return;
+      }
+
+      // 3.2 点击待办文字：切换完成状态
+      if (target.classList.contains('todo-text')) {
+        todoItem.classList.toggle('completed');
+      }
+    });
+
+    // 4. 回车提交（增强体验）
+    todoForm.querySelector('.todo-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        todoForm.dispatchEvent(new Event('submit')); // 触发表单提交事件
+      }
+    });
+  </script>
+</body>
+</html>

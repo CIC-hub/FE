@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid响应式卡片布局</title>
+  <style>
+    /* 全局重置+盒模型统一（大厂标配） */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    /* 卡片容器：核心Grid布局 */
+    .card-container {
+      display: grid;
+      /* 核心1：PC端4列，每列宽度自适应，最小180px（防止过小） */
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      /* 核心2：统一行列间距，无需单独给卡片加margin */
+      gap: 20px;
+      /* 容器最大宽度，避免PC端卡片过宽 */
+      max-width: 1200px;
+      /* 居中显示 */
+      margin: 0 auto;
+    }
+    /* 卡片样式 */
+    .card {
+      /* 核心3：固定宽高比（1:1.2），适配所有屏幕 */
+      aspect-ratio: 1 / 1.2;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s; /* hover动画，提升体验 */
+    }
+    /* 卡片hover效果（大厂交互细节） */
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    /* 卡片内容样式 */
+    .card-img {
+      width: 80px;
+      height: 80px;
+      background: #008c8c;
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+    }
+
+    /* 媒体查询：精准控制不同屏幕的列数（可选，增强适配） */
+    /* 平板端（768-1199px）：强制2列（可选，默认auto-fit已适配） */
+    @media (max-width: 1199px) and (min-width: 768px) {
+      .card-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    /* 移动端（<768px）：强制1列 */
+    @media (max-width: 767px) {
+      .card-container {
+        grid-template-columns: 1fr;
+        /* 缩小移动端间距，适配小屏幕 */
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-container">
+    <!-- 卡片1 -->
+    <div class="card">
+      <div class="card-img"></div>
+      <div class="card-title">商品卡片1</div>
+      <div class="card-desc">Grid布局自适应，移动端自动换行</div>
+    </div>
+    <!-- 卡片2 -->
+    <div class="card">
+      <div class="card-img"></div>
+      <div class="card-title">商品卡片2</div>
+      <div class="card-desc">Grid布局自适应，移动端自动换行</div>
+    </div>
+    <!-- 卡片3 -->
+    <div class="card">
+      <div class="card-img"></div>
+      <div class="card-title">商品卡片3</div>
+      <div class="card-desc">Grid布局自适应，移动端自动换行</div>
+    </div>
+    <!-- 卡片4 -->
+    <div class="card">
+      <div class="card-img"></div>
+      <div class="card-title">商品卡片4</div>
+      <div class="card-desc">Grid布局自适应，移动端自动换行</div>
+    </div>
+    <!-- 卡片5 -->
+    <div class="card">
+      <div class="card-img"></div>
+      <div class="card-title">商品卡片5</div>
+      <div class="card-desc">Grid布局自适应，移动端自动换行</div>
+    </div>
+  </div>
+</body>
+</html>

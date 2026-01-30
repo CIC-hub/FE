@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid 实现圣杯布局</title>
+  <style>
+    /* 全局重置：清除默认边距，让页面占满视口 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh; /* 页面最小高度占满屏幕 */
+      display: grid; /* 开启Grid布局 */
+      
+      /* 1. 定义网格行：头部60px，中间自适应，底部60px */
+      grid-template-rows: 60px 1fr 60px;
+      /* 2. 定义网格列：左侧200px，中间自适应，右侧200px */
+      grid-template-columns: 200px 1fr 200px;
+      /* 3. 命名网格区域，对应结构更直观 */
+      grid-template-areas:
+        "header header header"   /* 头部跨三列 */
+        "sidebar-left main sidebar-right" /* 中间三列 */
+        "footer footer footer";  /* 底部跨三列 */
+      
+      /* 区域间距（可选） */
+      gap: 8px;
+      padding: 8px;
+      background: #f5f5f5;
+    }
+
+    /* 头部 */
+    .header {
+      grid-area: header; /* 对应命名区域 */
+      background: #42b983;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+    }
+
+    /* 左侧边栏 */
+    .sidebar-left {
+      grid-area: sidebar-left;
+      background: #3498db;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+    }
+
+    /* 中间主内容 */
+    .main {
+      grid-area: main;
+      background: white;
+      padding: 16px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* 右侧边栏 */
+    .sidebar-right {
+      grid-area: sidebar-right;
+      background: #e74c3c;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+    }
+
+    /* 底部 */
+    .footer {
+      grid-area: footer;
+      background: #34495e;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 4px;
+    }
+
+    /* 响应式适配（可选）：窄屏时侧边栏折叠为行 */
+    @media (max-width: 768px) {
+      body {
+        grid-template-columns: 1fr; /* 窄屏只保留一列 */
+        grid-template-rows: 60px auto auto 1fr auto 60px; /* 调整行结构 */
+        grid-template-areas:
+          "header"
+          "sidebar-left"
+          "sidebar-right"
+          "main"
+          "footer";
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">头部（Header）</header>
+  <aside class="sidebar-left">左侧边栏（200px）</aside>
+  <main class="main">
+    中间主内容（自适应宽度）<br>
+    Grid 实现圣杯布局的核心是通过 grid-template-rows/columns 定义行列尺寸，grid-template-areas 命名区域，让布局结构一目了然。<br>
+    即使页面内容变化，中间区域也会自动撑满剩余高度，适配不同屏幕。
+  </main>
+  <aside class="sidebar-right">右侧边栏（200px）</aside>
+  <footer class="footer">底部（Footer）</footer>
+</body>
+</html>

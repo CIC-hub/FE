@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>border-box 响应式布局</title>
+  <style>
+    /* 全局设置 border-box（推荐写法） */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .container {
+      width: 90%;
+      margin: 20px auto;
+      border: 1px solid #ccc;
+    }
+    /* 三列布局，每列33.33% */
+    .col {
+      width: 33.33%;
+      padding: 15px;
+      border: 2px solid #008c8c;
+      float: left;
+      background: #e0f2f1;
+    }
+    /* 清除浮动 */
+    .container::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="col">列1：百分比布局 + border-box</div>
+    <div class="col">列2：padding/border 不会撑破容器</div>
+    <div class="col">列3：响应式布局首选</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>content-box 表单适配</title>
+  <style>
+    .form-group {
+      margin: 20px;
+    }
+    /* 输入框：需要精准控制内容区域宽度 */
+    input[type="text"] {
+      width: 300px;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      box-sizing: content-box; /* 精准控制输入内容的宽度为300px */
+    }
+    /* 按钮：用border-box保证总尺寸固定 */
+    button {
+      width: 80px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid #007bff;
+      background: #007bff;
+      color: #fff;
+      border-radius: 4px;
+      box-sizing: border-box;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-group">
+    <label>用户名：</label>
+    <input type="text" placeholder="请输入用户名">
+    <button>提交</button>
+  </div>
+  <p style="margin: 0 20px; color: #666;">
+    说明：输入框用content-box，保证输入内容区域宽度精准300px；<br>
+    按钮用border-box，保证总尺寸80px×36px，适配UI设计稿。
+  </p>
+</body>
+</html>

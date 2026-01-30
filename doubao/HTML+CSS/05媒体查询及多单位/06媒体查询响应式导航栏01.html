@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 核心：viewport配置 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>媒体查询实战</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* PC端样式（默认，屏幕≥768px） */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+      background: #1f2d3d;
+      padding: 0 20px;
+    }
+    .nav-logo {
+      color: #fff;
+      font-size: 20px;
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+    }
+    .nav-menu li {
+      margin-left: 20px;
+    }
+    .nav-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    /* 移动端样式（屏幕≤768px） */
+    @media (max-width: 768px) {
+      .nav {
+        height: 50px; /* 缩小导航栏高度 */
+        padding: 0 10px;
+      }
+      .nav-logo {
+        font-size: 16px; /* 缩小logo字体 */
+      }
+      .nav-menu {
+        display: none; /* 隐藏PC端菜单，后续可替换为汉堡按钮 */
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-logo">我的网站</div>
+    <ul class="nav-menu">
+      <li><a href="#">首页</a></li>
+      <li><a href="#">产品</a></li>
+      <li><a href="#">关于</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

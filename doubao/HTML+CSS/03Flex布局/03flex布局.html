@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Flex布局核心练习</title>
+  <style>
+    /* 通用样式：方便观察效果 */
+    .container {
+      width: 400px;
+      height: 300px;
+      border: 1px solid #ccc;
+      margin: 20px;
+      /* 核心：开启Flex布局 */
+      display: flex;
+      flex-direction: row;
+      /* row（默认，水平从左到右）、
+      column（垂直从上到下）、
+      row-reverse、
+      column-reverse */
+      justify-content: center;
+      /* flex-start（默认，靠主轴起点）、
+      center（居中）、
+      flex-end（靠主轴终点）、
+      space-between（两端对齐，中间间距相等）、
+      space-around（每个项目两侧间距相等） */
+      align-items: center;
+      /* flex-start（靠侧轴起点）、
+      center（居中）、
+      flex-end（靠侧轴终点）、
+      stretch（默认，拉伸填满侧轴）item高度会变成容器高度）
+      需把item的height注释掉才能看到效果 */
+    }
+    .item {
+      width: 80px;
+      height: 80px;
+      background: #008c8c;
+      color: #fff;
+      text-align: center;
+      line-height: 80px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="item">1</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+  </div>
+</body>
+</html>

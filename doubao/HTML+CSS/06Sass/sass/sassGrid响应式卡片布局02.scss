@@ -1,0 +1,143 @@
+// ====================== 1. 全局变量（统一管理可复用值） ======================
+// 颜色变量
+$color-primary: #008c8c; // 主色
+$color-bg: #f5f5f5;      // 背景色
+$color-white: #fff;      // 白色
+$color-text: #333;       // 主文本色
+$color-text-light: #666; // 浅文本色
+
+// 尺寸/间距变量
+$gap-pc: 20px;           // PC端间距
+$gap-mobile: 15px;       // 移动端间距
+$card-radius: 8px;       // 卡片圆角
+$card-shadow: 0 2px 8px rgba(0,0,0,0.1); // 卡片阴影
+$img-size: 80px;         // 卡片图片尺寸
+
+// 响应式断点变量
+$breakpoint-mobile: 767px;    // 移动端断点
+$breakpoint-tablet: 1199px;   // 平板端断点
+$card-min-width: 180px;       // 卡片最小宽度
+//提前计算临界值（关键：把 +1 运算抽离出来）
+$breakpoint-mobile-upper: $breakpoint-mobile + 1;
+
+// ====================== 2. 混合器（封装可复用样式块） ======================
+// Flex 居中混合器（高频复用）
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// 响应式断点混合器（替代重复的 @media）
+@mixin respond-to($device) {
+  @if $device == mobile {
+    @media (max-width: $breakpoint-mobile) {
+      @content; // 插入传入的样式
+    }
+  }
+  @if $device == tablet {
+    @media (max-width: $breakpoint-tablet) and (min-width: $breakpoint-mobile-upper) {
+      @content;
+    }
+  }
+}
+
+// 卡片基础样式混合器
+@mixin card-base {
+  aspect-ratio: 1 / 1.2; // 宽高比
+  background: $color-white;
+  border-radius: $card-radius;
+  box-shadow: $card-shadow;
+  padding: 16px;
+  transition: transform 0.3s;
+  
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+// 文字溢出省略混合器（支持单行/多行，带默认值）
+@mixin text-ellipsis($lines: 1) {
+  // 基础样式：单行省略
+  @if $lines == 1 {
+    white-space: nowrap;        // 不换行
+    overflow: hidden;           // 隐藏溢出
+    text-overflow: ellipsis;    // 显示省略号
+  }
+  // 扩展：多行省略（适配移动端长文本）
+  @else {
+    display: -webkit-box;               // 弹性盒模型
+    -webkit-box-orient: vertical;       // 垂直排列
+    -webkit-line-clamp: $lines;         // 显示行数
+    overflow: hidden;                   // 隐藏溢出
+    text-overflow: ellipsis;            // 显示省略号
+  }
+}
+
+// ====================== 3. 核心布局（嵌套 + 引用变量/混合器） ======================
+// 全局重置（嵌套简化）
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+  body {
+    background: $color-bg;
+  }
+}
+
+// Grid 卡片容器（核心布局）
+.card-container {
+  display: grid;
+  // 引用变量：PC端自适应列数
+  grid-template-columns: repeat(auto-fit, minmax($card-min-width, 1fr));
+  gap: $gap-pc; // 引用间距变量
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  // 响应式：平板端（强制2列）
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  // 响应式：移动端（1列 + 缩小间距）
+  @include respond-to(mobile) {
+    grid-template-columns: 1fr;
+    gap: $gap-mobile;
+  }
+  
+  // 卡片样式（嵌套 + 混合器）
+  .card {
+    @include card-base; // 引用卡片基础样式
+    @include flex-center; // 引用Flex居中
+    flex-direction: column;
+    
+    // 卡片子元素（嵌套简化）
+    .card-img {
+      width: $img-size;
+      height: $img-size;
+      background: $color-primary;
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+       
+    .card-title {
+      font-size: 16px;
+      color: $color-text;
+      margin-bottom: 8px;
+      text-align: center;
+      // 引用：单行省略
+      @include text-ellipsis;
+      width: 80%;
+    }
+    
+    .card-desc {
+      font-size: 12px;
+      color: $color-text-light;
+      text-align: center;
+      // 引用：2行省略
+      @include text-ellipsis(2);
+      width: 20%; // 限制宽度触发省略
+    }
+  }
+}

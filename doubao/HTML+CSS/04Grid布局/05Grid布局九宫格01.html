@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Grid九宫格</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    .grid-container {
+      display: grid;
+      /* 3列：每列宽度相等（1fr） */
+      grid-template-columns: 1fr 1fr 1fr;
+      /* 3行：每行高度相等（80px） */
+      grid-template-rows: 80px 80px 80px;
+      /* 行列间距10px */
+      gap: 10px;
+      width: 300px;
+      margin: 20px;
+    }
+    .grid-item {
+      background: #008c8c;
+      color: #fff;
+      text-align: center;
+      line-height: 80px;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-container">
+    <div class="grid-item">1</div>
+    <div class="grid-item">2</div>
+    <div class="grid-item">3</div>
+    <div class="grid-item">4</div>
+    <div class="grid-item">5</div>
+    <div class="grid-item">6</div>
+    <div class="grid-item">7</div>
+    <div class="grid-item">8</div>
+    <div class="grid-item">9</div>
+  </div>
+</body>
+</html>

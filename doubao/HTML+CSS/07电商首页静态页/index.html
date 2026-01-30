@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电商首页 - 响应式版</title>
+  <!-- 引入编译后的CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 引入Font Awesome（图标库，用于汉堡按钮/购物车） -->
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- 1. 导航栏 -->
+  <header class="header">
+    <nav class="nav container">
+      <!-- Logo -->
+      <div class="nav-logo">
+        <a href="#">电商优选</a>
+      </div>
+      
+      <!-- PC端导航菜单 -->
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="#" class="nav-link">首页</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">生鲜</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">家电</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">服饰</a></li>
+        <li class="nav-item"><a href="#" class="nav-link">美妆</a></li>
+      </ul>
+      
+      <!-- 右侧功能区 -->
+      <div class="nav-actions">
+        <div class="nav-search">
+          <i class="fas fa-search"></i>
+        </div>
+        <div class="nav-cart">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <!-- 移动端汉堡按钮 -->
+        <div class="hamburger">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. 轮播图 -->
+  <section class="banner">
+    <div class="banner-slide">
+      <img src="https://picsum.photos/1920/500?random=1" alt="轮播图1" class="banner-img">
+    </div>
+  </section>
+
+  <!-- 3. 商品列表 -->
+  <section class="product-section container">
+    <h2 class="section-title">热门商品</h2>
+    <div class="product-grid">
+      <!-- 商品卡片1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/300/300?random=10" alt="商品1">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">新鲜草莓 当季现摘 酸甜可口</h3>
+          <div class="product-price">¥29.9/斤</div>
+          <button class="product-btn">加入购物车</button>
+        </div>
+      </div>
+      <!-- 商品卡片2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/300/300?random=11" alt="商品2">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">智能电饭煲 家用多功能 大容量</h3>
+          <div class="product-price">¥399.0</div>
+          <button class="product-btn">加入购物车</button>
+        </div>
+      </div>
+      <!-- 商品卡片3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/300/300?random=12" alt="商品3">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">纯棉T恤 夏季新款 宽松百搭</h3>
+          <div class="product-price">¥59.9</div>
+          <button class="product-btn">加入购物车</button>
+        </div>
+      </div>
+      <!-- 商品卡片4 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/300/300?random=13" alt="商品4">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">保湿面霜 补水滋润 敏感肌可用</h3>
+          <div class="product-price">¥129.0</div>
+          <button class="product-btn">加入购物车</button>
+        </div>
+      </div>
+      <!-- 商品卡片5 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/300/300?random=14" alt="商品5">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">进口香蕉 软糯香甜 整箱包邮</h3>
+          <div class="product-price">¥19.9/箱</div>
+          <button class="product-btn">加入购物车</button>
+        </div>
+      </div>
+      <!-- 商品卡片6 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://picsum.photos/300/300?random=15" alt="商品6">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">无线蓝牙耳机 降噪高续航</h3>
+          <div class="product-price">¥299.0</div>
+          <button class="product-btn">加入购物车</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <div class="container">
+      <p class="copyright">© 2026 电商优选 版权所有</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Flex不换行问题修复</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* 容器：开启换行 */
+    .container {
+      display: flex;
+      flex-wrap: wrap; /* 核心：允许换行 */
+      width: 400px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 20px;
+      flex-wrap: wrap;
+      height: 600px;
+      align-items:center;
+    }
+    /* 子元素：基准宽度+间距 */
+    .item {
+      flex-basis: 110px; /* 基准宽度 */
+      height: 80px;
+      background: #008c8c;
+      color: #fff;
+      margin: 5px;
+      text-align: center;
+      line-height: 80px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="item">1</div>
+    <div class="item">2</div>
+    <div class="item">3</div>
+    <div class="item">4</div> <!-- 自动换行到第二行 -->
+  </div>
+</body>
+</html>

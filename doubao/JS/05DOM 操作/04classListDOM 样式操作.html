@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="04.js" defer></script>
+    <style>
+        /* CSS预先定义类 */
+        .todo-item {
+            padding: 8px;
+            margin: 4px 0;
+            border: 1px solid #ccc;
+        }
+        .todo-item.completed {
+            text-decoration: line-through;
+            color: red;
+        }
+        .todo-item.active {
+            background: blue;
+        }
+    </style>
+</head>
+<body>
+    <ul class="todo-list">
+        <li class="todo-item" data-id="1">待办1 <button class="toggle-btn">切换状态</button>
+            <button class="active-btn">激活</button>
+        </li>
+        <li class="todo-item" data-id="2">待办2 <button class="toggle-btn">切换状态</button>
+            <button class="active-btn">激活</button>
+        </li>
+    </ul>
+</body>
+</html>

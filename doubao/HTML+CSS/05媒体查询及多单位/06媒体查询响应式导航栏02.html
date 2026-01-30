@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 基础viewport配置 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rem适配实战</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    /* 核心：媒体查询设置不同屏幕的根元素font-size */
+    /* 小屏手机（≤320px，如iPhone5） */
+    @media (max-width: 320px) {
+      html { font-size: 85px; } /* 1rem=85px */
+    }
+    /* 基准屏（321px-375px，如iPhone6/7/8） */
+    @media (min-width: 321px) and (max-width: 375px) {
+      html { font-size: 100px; } /* 1rem=100px（基准） */
+    }
+    /* 大屏手机（376px-414px，如iPhone11/12） */
+    @media (min-width: 376px) and (max-width: 414px) {
+      html { font-size: 110px; } /* 1rem=110px */
+    }
+    /* 平板（≥415px） */
+    @media (min-width: 415px) {
+      html { font-size: 120px; } /* 1rem=120px */
+    }
+
+    /* 页面样式：全部用rem单位 */
+    .container {
+      width: 3.75rem; /* 基准屏=375px（满屏），小屏=318.75px，大屏=412.5px */
+      margin: 0 auto;
+      padding: 0.15rem; /* 15px */
+      background: #f5f5f5;
+    }
+    .card {
+      width: 100%;
+      height: 2rem; /* 基准屏=200px */
+      background: #008c8c;
+      border-radius: 0.08rem; /* 8px */
+      margin-bottom: 0.1rem; /* 10px */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+    .card-title {
+      font-size: 0.18rem; /* 基准屏=18px */
+      margin-bottom: 0.08rem; /* 8px */
+    }
+    .card-desc {
+      font-size: 0.12rem; /* 基准屏=12px */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="card-title">rem适配卡片</div>
+      <div class="card-desc">尺寸随屏幕等比缩放</div>
+    </div>
+    <div class="card">
+      <div class="card-title">基准屏375px</div>
+      <div class="card-desc">1rem = 100px</div>
+    </div>
+  </div>
+</body>
+</html>
