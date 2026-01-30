@@ -1,5 +1,5 @@
 <template>
-  <div class="todo-manager">
+  <div class="todo-manager2">
     <!-- 页面标题 -->
     <el-page-header content="待办事项管理" />
 
